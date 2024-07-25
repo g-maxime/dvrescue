@@ -1,4 +1,7 @@
-QT += qml quick widgets quickcontrols2 multimedia
+QT += qml quick widgets quickcontrols2 multimedia svg
+macx {
+    QT+= concurrent
+}
 
 CONFIG += c++17
 
@@ -15,6 +18,10 @@ win32 {
     RC_ICONS = icons/icon.ico
 }
 
+linux {
+    DEFINES += STATIC
+}
+
 SOURCES += main.cpp
 
 # Additional import path used to resolve QML modules in Qt Creator's code model
@@ -29,10 +36,11 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 include(./dvrescue.pri)
-include(../ffmpeg.pri)
 
 DEFINES += QT_AVPLAYER_MULTIMEDIA
 INCLUDEPATH += ../dvrescue-QtAVPlayer/src
 include(../dvrescue-QtAVPlayer/src/QtAVPlayer/QtAVPlayer.pri)
+
+include(../ffmpeg.pri)
 
 message('QMAKE_POST_LINK: ' $${QMAKE_POST_LINK})
